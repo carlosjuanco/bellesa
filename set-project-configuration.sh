@@ -483,50 +483,28 @@ setup_environment() {
     
     case $ENVIRONMENT_CHOICE in
         1)
-            deploy_environment "maqueta"
-            ;;
-        2)
-            deploy_environment "desarrollo"
-            ;;
-        3)
-            deploy_environment "manual_usuario"
-            ;;
-        4)
-            deploy_environment "produccion"
-            ;;
-        5)
-            print_info "Saliendo..."
-            exit 0
-            ;;
-    esac
-}
-
-deploy_environment() {
-    local env_type=$1
-    
-    print_header "LEVANTANDO ENTORNO: $env_type"
-    
-    # En función del entorno, configurar diferentes parámetros
-    case $env_type in
-        "maqueta")
             print_info "Configurando entorno para maqueta"
             # Configuración para maqueta
             deploy_bash_file "maqueta"
             ;;
-        "desarrollo")
+        2)
             print_info "Configurando entorno para desarrollo"
             # Configuración para desarrollo
             deploy_bash_file "desarrollo"
             ;;
-        "manual_usuario")
+        3)
             print_info "Configurando entorno para manual de usuario"
             # Configuración para manual de usuario
             deploy_bash_file "manual_usuario"
             ;;
-        "produccion")
+        4)
             print_info "Configurando entorno para producción"
             # Configuración para producción
             deploy_bash_file "produccion"
+            ;;
+        5)
+            print_info "Saliendo..."
+            exit 0
             ;;
     esac
 }
