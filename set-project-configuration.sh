@@ -187,7 +187,7 @@ ip_control_in_containers() {
     # Orden
     # =============================================================================
     # Proyecto
-    PROJECT="$1"
+    PROJECT_NAME="$1"
     # Descripción del proyecto
     PROJECT_DESCRIPTION="$2"
 
@@ -235,7 +235,7 @@ ip_control_in_containers() {
 
     # Rutas del sistema
     readonly CURRENT_DIR=$(pwd)
-    BASE_DIR=${CURRENT_DIR/bellesa/proyecto_$PROJECT} # Reemplazar la primera coincidencia
+    BASE_DIR=${CURRENT_DIR/bellesa/proyecto_$PROJECT_NAME} # Reemplazar la primera coincidencia
 
     if [[ "$OS_TYPE" == "linux" ]]; then 
         # Si estamos en el servidor VPS
@@ -290,7 +290,7 @@ ip_control_in_containers() {
     echo ""
 
     # Exportar variables para uso global
-    export PROJECT
+    export PROJECT_NAME
     export PROJECT_DESCRIPTION
     export IP_ADDRESS_FOR_THE_DATABASE_CONTAINER_INTERNAL_NETWORK
     export IP_ADDRESS_FOR_THE_DATABASE_CONTAINER_PUBLIC_NETWORK
@@ -347,7 +347,7 @@ load_project_from_file() {
         
         # Asignar variables según la clave
         case "$key" in
-            "PROJECT") PROJECT_NAME="$value" ;;
+            "PROJECT_NAME") PROJECT_NAME="$value" ;;
             "PROJECT_DESCRIPTION") PROJECT_DESCRIPTION="$value" ;;
             "IP_ADDRESS_FOR_THE_DATABASE_CONTAINER_PUBLIC_NETWORK") 
                 IP_ADDRESS_FOR_THE_DATABASE_CONTAINER_PUBLIC_NETWORK="$value" ;;

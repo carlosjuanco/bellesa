@@ -1,5 +1,5 @@
 # Proyecto
-PROJECT="ss0"
+PROJECT_NAME="ss0"
 # Descripción del proyecto
 PROJECT_DESCRIPTION="Sistema web para la supervisión escolar 077"
 
