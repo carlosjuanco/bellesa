@@ -513,31 +513,32 @@ deploy_bash_file() {
     local env_type=$1
     
     print_info "Creando arhivo: create-a-development-environment.sh"
+
+    if [ ! -f "$TEMPLATE_FOR_CREATING_BASH_FILE" ]; then
+        print_error "Archivo de entrada no encontrado: $TEMPLATE_FOR_CREATING_BASH_FILE"
+        return 1
+    fi
+    
+    cp "$TEMPLATE_FOR_CREATING_BASH_FILE" "$CREATE_A_DEVELOPMENT_ENVIRONMENT"
+    
+    # Usar la función para usar correcamente "sed -i ''" en este archivo
+    # debido a que se manejaba las comillas simples en una variable
+    # pero esto causaba que se creaban dos archivos.
+    # Sin embargo para la sustitución en el archivo final,
+    # funciona correctamente
+    if [[ "$OS_TYPE" == "linux" ]]; then 
+        SED_INLINE="-i"
+    elif [[ "$OS_TYPE" == "macOS" ]]; then
+        SED_INLINE="-i ''"
+    fi
+
+    # Construir el comando sed
+    SED_CMD="sed $SED_INLINE "
     
     # En función del entorno, configurar diferentes parámetros
     case $env_type in
         "maqueta")
-            if [ ! -f "$TEMPLATE_FOR_CREATING_BASH_FILE" ]; then
-                print_error "Archivo de entrada no encontrado: $TEMPLATE_FOR_CREATING_BASH_FILE"
-                return 1
-            fi
-            
-            cp "$TEMPLATE_FOR_CREATING_BASH_FILE" "$CREATE_A_DEVELOPMENT_ENVIRONMENT"
-            
-            if [[ "$OS_TYPE" == "linux" ]]; then 
-                SED_INLINE="-i"
-            elif [[ "$OS_TYPE" == "macOS" ]]; then
-                SED_INLINE="-i ''"
-            fi
 
-            # Construir el comando sed
-            SED_CMD="sed $SED_INLINE "
-
-            # Usar la función para usar correcamente "sed -i ''" en este archivo
-            # debido a que se manejaba las comillas simples en una variable
-            # pero esto causaba que se creaban dos archivos.
-            # Sin embargo para la sustitucion en el archivo final,
-            # funciona correctamente
             run_sed "$CREATE_A_DEVELOPMENT_ENVIRONMENT" \
                 -e "s|{{ PROJECT_NAME }}|'$PROJECT'|g" \
                 -e "s|{{ PROJECT_DESCRIPTION }}|'$PROJECT_DESCRIPTION'|g" \
@@ -566,27 +567,7 @@ deploy_bash_file() {
             print_success "Archivo creado: $CREATE_A_DEVELOPMENT_ENVIRONMENT"
             ;;
         "desarrollo")
-            if [ ! -f "$TEMPLATE_FOR_CREATING_BASH_FILE" ]; then
-                print_error "Archivo de entrada no encontrado: $TEMPLATE_FOR_CREATING_BASH_FILE"
-                return 1
-            fi
-            
-            cp "$TEMPLATE_FOR_CREATING_BASH_FILE" "$CREATE_A_DEVELOPMENT_ENVIRONMENT"
-            
-            if [[ "$OS_TYPE" == "linux" ]]; then 
-                SED_INLINE="-i"
-            elif [[ "$OS_TYPE" == "macOS" ]]; then
-                SED_INLINE="-i ''"
-            fi
 
-            # Construir el comando sed
-            SED_CMD="sed $SED_INLINE "
-
-            # Usar la función para usar correcamente "sed -i ''" en este archivo
-            # debido a que se manejaba las comillas simples en una variable
-            # pero esto causaba que se creaban dos archivos.
-            # Sin embargo para la sustitución en el archivo final,
-            # funciona correctamente
             run_sed "$CREATE_A_DEVELOPMENT_ENVIRONMENT" \
                 -e "s|{{ PROJECT_NAME }}|'$PROJECT'|g" \
                 -e "s|{{ PROJECT_DESCRIPTION }}|'$PROJECT_DESCRIPTION'|g" \
@@ -620,27 +601,7 @@ deploy_bash_file() {
             deploy_bash_file "manual_usuario"
             ;;
         "produccion")
-            if [ ! -f "$TEMPLATE_FOR_CREATING_BASH_FILE" ]; then
-                print_error "Archivo de entrada no encontrado: $TEMPLATE_FOR_CREATING_BASH_FILE"
-                return 1
-            fi
-            
-            cp "$TEMPLATE_FOR_CREATING_BASH_FILE" "$CREATE_A_DEVELOPMENT_ENVIRONMENT"
-            
-            if [[ "$OS_TYPE" == "linux" ]]; then 
-                SED_INLINE="-i"
-            elif [[ "$OS_TYPE" == "macOS" ]]; then
-                SED_INLINE="-i ''"
-            fi
 
-            # Construir el comando sed
-            SED_CMD="sed $SED_INLINE "
-
-            # Usar la función para usar correcamente "sed -i ''" en este archivo
-            # debido a que se manejaba las comillas simples en una variable
-            # pero esto causaba que se creaban dos archivos.
-            # Sin embargo para la sustitucion en el archivo final,
-            # funciona correctamente
             run_sed "$CREATE_A_DEVELOPMENT_ENVIRONMENT" \
                 -e "s|{{ PROJECT_NAME }}|'$PROJECT'|g" \
                 -e "s|{{ PROJECT_DESCRIPTION }}|'$PROJECT_DESCRIPTION'|g" \
