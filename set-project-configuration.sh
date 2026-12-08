@@ -540,22 +540,22 @@ deploy_bash_file() {
     # Fuente: https://chat.deepseek.com/share/3aghbqmbr27ejj162l
     # =========================================================
     run_sed "$CREATE_A_DEVELOPMENT_ENVIRONMENT" \
-        -e "s|{{ PROJECT_NAME }}|$PROJECT_NAME|g" \
-        -e "s|{{ PROJECT_DESCRIPTION }}|$PROJECT_DESCRIPTION|g" \
-        -e "s|{{ OS_VERSION }}|$OS_PRETTY_NAME|g" \
-        -e "s|{{ BASE_DIR }}|$BASE_DIR|g" \
-        -e "s|{{ DOCKER_CONFIGURATION_FILE }}|$DOCKER_CONFIGURATION_FILE|g" \
-        -e "s|{{ DB_ROOT_PASSWORD }}|$DATABASE_PASSWORD|g" \
-        -e "s|{{ DB_CONTAINER_IP_WEB_NETWORK }}|$IP_ADDRESS_FOR_THE_DATABASE_CONTAINER_PUBLIC_NETWORK|g" \
-        -e "s|{{ DB_CONTAINER_IP_INTERNAL_NETWORK }}|$IP_ADDRESS_FOR_THE_DATABASE_CONTAINER_INTERNAL_NETWORK|g" \
+        -e "s|{{ PROJECT_NAME }}|'$PROJECT_NAME'|g" \
+        -e "s|{{ PROJECT_DESCRIPTION }}|'$PROJECT_DESCRIPTION'|g" \
+        -e "s|{{ OS_VERSION }}|'$OS_PRETTY_NAME'|g" \
+        -e "s|{{ BASE_DIR }}|'$BASE_DIR'|g" \
+        -e "s|{{ DOCKER_CONFIGURATION_FILE }}|'$DOCKER_CONFIGURATION_FILE'|g" \
+        -e "s|{{ DB_ROOT_PASSWORD }}|'$DATABASE_PASSWORD'|g" \
+        -e "s|{{ DB_CONTAINER_IP_WEB_NETWORK }}|'$IP_ADDRESS_FOR_THE_DATABASE_CONTAINER_PUBLIC_NETWORK'|g" \
+        -e "s|{{ DB_CONTAINER_IP_INTERNAL_NETWORK }}|'$IP_ADDRESS_FOR_THE_DATABASE_CONTAINER_INTERNAL_NETWORK'|g" \
         -e "s|{{ DB_PORT }}|$PORT_OUTSIDE_THE_DATABASE_CONTAINER|g" \
-        -e "s|{{ API_IMAGE }}|$IMAGE_NAME|g" \
-        -e "s|{{ API_CONTAINER_IP }}|$IP_ADDRESS_OF_THE_API_CONTAINER_FOR_DEV|g" \
-        -e "s|{{ API_CONTAINER_INSTALL_DEPENDENCIES_IP }}|$IP_ADDRESS_OF_THE_CONTAINER_TO_INSTALL_DEPENDENCIES_IN_THE_API|g" \
+        -e "s|{{ API_IMAGE }}|'$IMAGE_NAME'|g" \
+        -e "s|{{ API_CONTAINER_IP }}|'$IP_ADDRESS_OF_THE_API_CONTAINER_FOR_DEV'|g" \
+        -e "s|{{ API_CONTAINER_INSTALL_DEPENDENCIES_IP }}|'$IP_ADDRESS_OF_THE_CONTAINER_TO_INSTALL_DEPENDENCIES_IN_THE_API'|g" \
         -e "s|{{ API_PORT }}|$PORT_OUTSIDE_CONTAINER_API_FOR_DEV|g" \
         -e "s|{{ API_MOCKUP_PORT }}|$PORT_OUTSIDE_CONTAINER_API_FOR_MOCKUP|g" \
-        -e "s|{{ APP_CONTAINER_IP }}|$IP_ADDRESS_OF_THE_APP_CONTAINER_FOR_DEV|g" \
-        -e "s|{{ APP_CONTAINER_INSTALL_DEPENDENCIES_IP }}|$IP_ADDRESS_OF_THE_CONTAINER_TO_INSTALL_DEPENDENCIES_IN_THE_APP|g" \
+        -e "s|{{ APP_CONTAINER_IP }}|'$IP_ADDRESS_OF_THE_APP_CONTAINER_FOR_DEV'|g" \
+        -e "s|{{ APP_CONTAINER_INSTALL_DEPENDENCIES_IP }}|'$IP_ADDRESS_OF_THE_CONTAINER_TO_INSTALL_DEPENDENCIES_IN_THE_APP'|g" \
         -e "s|{{ APP_PORT }}|$PORT_OUTSIDE_CONTAINER_APP_FOR_DEV|g" \
         -e "s|{{ APP_MOCKUP_PORT }}|$PORT_OUTSIDE_CONTAINER_APP_FOR_MOCKUP|g" \
         -e "s|{{ APP_PORT_INTERNAL }}|$PORT_INSIDE_CONTAINER_APP_FOR_DEV|g" \
@@ -569,7 +569,7 @@ deploy_bash_file() {
         maqueta|desarrollo|manual_usuario|produccion)
             run_sed "$CREATE_A_DEVELOPMENT_ENVIRONMENT" \
                 -e "s|sed -i |$SED_CMD|g" \
-                -e "s|{{ ENVIRONMENT }}|$env_type|g"
+                -e "s|{{ ENVIRONMENT }}|'$env_type'|g"
             ;;
         *)
             print_error "Entorno desconocido: $env_type"
